@@ -1,0 +1,60 @@
+import { useState } from 'react';
+import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
+
+export default function Add({ adicionarFilme }) {
+  const [titulo, setTitulo] = useState('');
+  const [genero, setGenero] = useState('');
+  const [ano, setAno] = useState('');
+  const [duracao, setDuracao] = useState('');
+  const [avaliacao, setAvaliacao] = useState('');
+
+  function adicionar() {
+    if (!titulo 
+
+    adicionarFilme({
+      titulo,
+      genero,
+      ano,
+      duracao,
+      avaliacao,
+    });
+
+    setTitulo('');
+    setGenero('');
+    setAno('');
+    setDuracao('');
+    setAvaliacao('');
+  }
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.titulo}>Adicionar filme</Text>
+
+      <TextInput style={styles.input} placeholder="T¡tulo" value={titulo} onChangeText={setTitulo} />
+      <TextInput style={styles.input} placeholder="Gˆnero" value={genero} onChangeText={setGenero} />
+      <TextInput style={styles.input} placeholder="Ano" value={ano} onChangeText={setAno} keyboardType="numeric" />
+      <TextInput style={styles.input} placeholder="Dura‡Æo" value={duracao} onChangeText={setDuracao} />
+      <TextInput style={styles.input} placeholder="Avalia‡Æo" value={avaliacao} onChangeText={setAvaliacao} keyboardType="numeric" />
+
+      <Button title="Adicionar filme" onPress={adicionar} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    padding: 20,
+  },
+  titulo: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 15,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    padding: 10,
+    marginBottom: 10,
+  },
+});
